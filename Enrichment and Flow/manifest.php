@@ -27,7 +27,7 @@ $description = 'This module allows schools to implement ICHK\'s Enrichment and F
 $entryURL = 'planner.php';
 $type = 'Additional';
 $category = 'Learn';
-$version = '1.4.08';
+$version = '1.4.09';
 $author = "Gibbon Foundation";
 $url = "https://gibbonedu.org";
 
@@ -693,3 +693,12 @@ $actionRows[] = [
     'categoryPermissionOther'   => 'N',
 ];
 
+// Hooks
+// $hooks[] = ''; // Serialised array to create hook and set options. See Hooks documentation online.
+
+$array = [
+    'sourceModuleName' => 'Enrichment and Flow',
+    'sourceModuleAction' => 'Planner Overview',
+    'sourceModuleInclude' => 'hook_studentProfile_enrichmentAndFlow.php',
+];
+$hooks[] = "INSERT INTO `gibbonHook` (`gibbonHookID`, `name`, `type`, `options`, gibbonModuleID) VALUES (NULL, 'Enrichment and Flow', 'Student Profile', '".serialize($array)."', (SELECT gibbonModuleID FROM gibbonModule WHERE name='Enrichment and Flow'));";

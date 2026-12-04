@@ -242,3 +242,10 @@ INSERT INTO `gibbonPermission` (`permissionID` ,`gibbonRoleID` ,`gibbonActionID`
 ALTER TABLE `enfBlockFacility` ADD `sequenceNumber` INT(3) NOT NULL AFTER `gibbonSpaceID`;end
 ALTER TABLE `enfPlannedSession` ADD `unlisted` ENUM('Y','N') NOT NULL DEFAULT 'N' AFTER `gibbonSpaceID`;end
 ";
+
+//v1.4.09
+++$count;
+$sql[$count][0] = '1.4.09';
+$sql[$count][1] = "
+INSERT INTO `gibbonHook` (`gibbonHookID`, `name`, `type`, `options`, gibbonModuleID) VALUES (NULL, 'Enrichment and Flow', 'Student Profile', 'a:3:{s:16:\"sourceModuleName\";s:19:\"Enrichment and Flow\";s:18:\"sourceModuleAction\";s:16:\"Planner Overview\";s:19:\"sourceModuleInclude\";s:41:\"hook_studentProfile_enrichmentAndFlow.php\";}', (SELECT gibbonModuleID FROM gibbonModule WHERE name='Enrichment and Flow'));end
+";

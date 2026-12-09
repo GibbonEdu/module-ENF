@@ -249,3 +249,8 @@ $sql[$count][0] = '1.4.09';
 $sql[$count][1] = "
 INSERT INTO `gibbonHook` (`gibbonHookID`, `name`, `type`, `options`, gibbonModuleID) VALUES (NULL, 'Enrichment and Flow', 'Student Profile', 'a:3:{s:16:\"sourceModuleName\";s:19:\"Enrichment and Flow\";s:18:\"sourceModuleAction\";s:16:\"Planner Overview\";s:19:\"sourceModuleInclude\";s:41:\"hook_studentProfile_enrichmentAndFlow.php\";}', (SELECT gibbonModuleID FROM gibbonModule WHERE name='Enrichment and Flow'));end
 ";
+
+//v1.5.00
+++$count;
+$sql[$count][0] = '1.5.00';
+$sql[$count][1] = "

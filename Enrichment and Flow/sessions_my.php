@@ -22,6 +22,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 use Gibbon\Http\Url;
 use Gibbon\Services\Format;
 use Gibbon\Forms\Form;
+use Gibbon\Forms\Layout\WebLink;
 use Gibbon\Tables\DataTable;
 use Gibbon\Module\EnrichmentandFlow\Domain\PlannedSessionGateway;
 use Gibbon\Module\EnrichmentandFlow\Domain\PlannedSessionTeacherGateway;
@@ -142,12 +143,22 @@ if (isActionAccessible($guid, $connection2, '/modules/Enrichment and Flow/sessio
                 $log = ($attendance->rowCount() > 0) ? $attendance->fetch() : [];
                 $isAbsent = !empty($log) && ($log['direction'] == 'Out' || $log['scope'] == 'Offsite');
 
+                $toggleStatus = $student['status'] != 'Present' ? 'Present' : 'Missing';
+                $statusLink = (new WebLink(icon('solid', $student['status'] == 'Present' ? 'user-minus' : 'user-plus', 'size-4').'<span>'.($toggleStatus == 'Present' ? __('Mark as Present') : __('Mark as Missing')).'</span>'))
+                    ->addClass('flex items-center gap-3 rounded px-3 py-2 text-sm text-gray-700 hover:text-gray-800 hover:bg-indigo-500 hover:text-white focus:bg-gray-100 focus:text-gray-900 focus:outline-hidden dark:text-gray-300 dark:focus:bg-white/5 dark:focus:text-white')
+                    ->setAttribute('@click', 'menuOpen = false')
+                    ->setURL($session->get('absoluteURL').'/modules/Enrichment and Flow/sessions_my_studentStatusProcess.php')
+                    ->addParam('enfSessionStudentID', $student['enfSessionStudentID'])
+                    ->addParam('gibbonPersonID', $student['gibbonPersonID'])
+                    ->addParam('status', $toggleStatus)
+                    ->getElement();
+
                 $menu = $page->fetchFromTemplate('plannerMenu.twig.html', [
                     'gibbonPersonID'      => $student['gibbonPersonID'],
                     'enfSessionStudentID' => $student['enfSessionStudentID'],
                     'enfPlannedSessionID' => $student['enfPlannedSessionID'],
                     'enfPlannerEntryID'   => $student['enfPlannerEntryID'],
-                    'status'              => $student['status'],
+                    'statusLink'          => $statusLink,
                 ]);
 
                 $discussion[] = [

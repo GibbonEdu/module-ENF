@@ -1,5 +1,9 @@
 CHANGELOG
 =========
+v1.5.00
+-------
+Updated mentor commit and session status links to post directly to the process scripts
+
 v1.4.09
 -------
 Added a Student Profile hook to view planner history

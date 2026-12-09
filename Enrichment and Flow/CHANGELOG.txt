@@ -2,7 +2,7 @@ CHANGELOG
 =========
 v1.5.00
 -------
-Fixed process scripts so a direct link cannot run them
+Updated mentor commit and session status links to post directly to the process scripts
 
 v1.4.09
 -------

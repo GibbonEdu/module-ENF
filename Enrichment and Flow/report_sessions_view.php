@@ -21,6 +21,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 use Gibbon\Http\Url;
 use Gibbon\Forms\Form;
+use Gibbon\Forms\Layout\WebLink;
 use Gibbon\Services\Format;
 use Gibbon\Tables\DataTable;
 use Gibbon\Support\Facades\Access;
@@ -96,7 +97,7 @@ if (isActionAccessible($guid, $connection2, '/modules/Enrichment and Flow/sessio
 
     foreach ($blocks as $block) {
         $table->addColumn('block'.$block['enfBlockID'], $block['name'])
-            ->format(function($values) use ($block, &$page) {
+            ->format(function($values) use ($block, &$page, $session) {
                 $studentSession = $values[$block['name']] ?? [];
                 if (empty($studentSession)) return '';
 
@@ -105,11 +106,22 @@ if (isActionAccessible($guid, $connection2, '/modules/Enrichment and Flow/sessio
                     ? Format::tag(__m($studentSession['status']), $studentSession['status'] == 'Missing' ? 'error ml-2' : 'message ml-2') 
                     : '';
 
+                $toggleStatus = $studentSession['status'] != 'Present' ? 'Present' : 'Missing';
+                $statusLink = (new WebLink(icon('solid', $studentSession['status'] == 'Present' ? 'user-minus' : 'user-plus', 'size-4').'<span>'.($toggleStatus == 'Present' ? __('Mark as Present') : __('Mark as Missing')).'</span>'))
+                    ->addClass('flex items-center gap-3 rounded px-3 py-2 text-sm text-gray-700 hover:text-gray-800 hover:bg-indigo-500 hover:text-white focus:bg-gray-100 focus:text-gray-900 focus:outline-hidden dark:text-gray-300 dark:focus:bg-white/5 dark:focus:text-white')
+                    ->setAttribute('@click', 'menuOpen = false')
+                    ->setURL($session->get('absoluteURL').'/modules/Enrichment and Flow/sessions_my_studentStatusProcess.php')
+                    ->addParam('enfSessionStudentID', $studentSession['enfSessionStudentID'])
+                    ->addParam('gibbonPersonID', $studentSession['gibbonPersonID'])
+                    ->addParam('status', $toggleStatus)
+                    ->addParam('source', 'report')
+                    ->getElement();
+
                 $menu = $page->fetchFromTemplate('plannerMenu.twig.html', [
                     'enfSessionStudentID' => $studentSession['enfSessionStudentID'],
                     'gibbonPersonID'      => $studentSession['gibbonPersonID'],
-                    'status'              => $studentSession['status'],
                     'source'              => 'report',
+                    'statusLink'          => $statusLink,
                 ]);
 
                 return '<div class="flex items-center">'.$tag . $status. $menu.'</div>';

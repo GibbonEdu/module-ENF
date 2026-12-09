@@ -254,3 +254,4 @@ INSERT INTO `gibbonHook` (`gibbonHookID`, `name`, `type`, `options`, gibbonModul
 ++$count;
 $sql[$count][0] = '1.5.00';
 $sql[$count][1] = "
+";
